@@ -1,6 +1,7 @@
 import Link from "next/link";
 import React from "react";
 import { CircularText } from "./icons";
+import { profile } from "@/data/profile";
 
 const HireMe = () => {
   return (
@@ -12,7 +13,7 @@ const HireMe = () => {
         />
 
         <Link
-          href="mailto:abdelwahab.elrayes@gmail.com"
+          href={`mailto:${profile.email}`}
           className="flex items-center justify-center
           absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 bg-dark
           text-light shadow-md border border-solid border-dark w-20 h-20 rounded-full

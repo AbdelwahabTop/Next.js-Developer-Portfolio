@@ -1,0 +1,105 @@
+// status: "live" | "internal" | "in-progress" | "archived". image.src is under /public.
+// summary is optional; tech is the stack line. Links open in a new tab.
+// Order: PMAI, Orbit, AI prototypes, then earlier work. Wording comes only from the anonymised CV (FR-008).
+export const projects = [
+  {
+    slug: "pmai",
+    title: "PMAI: AI Project-Intelligence Platform",
+    status: "internal",
+    featured: true,
+    period: "2024–2026",
+    role: "Main, later sole, full-stack developer",
+    summary:
+      "An internal platform used by project managers, delivery managers, finance, data engineering and leadership. Private, so there is no public link or screenshot.",
+    caseStudy: {
+      problem:
+        "Project managers, finance and leadership tracked estimates, budgets and KPIs in spreadsheets and by hand.",
+      built: [
+        "Jira and Tempo sync",
+        "Estimates, budgets and roadmaps",
+        "KPI dashboards",
+        "UAT module with approval workflows",
+        "AI ticket grading, test cases and summaries",
+        "REST API and MCP server",
+      ],
+      impact: [
+        "Used by 4 departments: project management, finance, data engineering and leadership",
+        "Syncs up to ~10,000 Jira tickets per project",
+        "10+ automated reports replaced manual spreadsheets for leadership, PMs and finance",
+        "Fixed a production outage that took the app down about every 5 minutes",
+        "Removed ~4.5K lines of dead code during a security hardening pass",
+      ],
+    },
+    tech: ["TypeScript", "React", "Vite", "Tailwind", "shadcn/ui", "TanStack Query", "Node.js", "Express", "Prisma", "Jest", "Docker", "AWS", "OpenAI/Anthropic APIs", "MCP"],
+    image: {
+      src: "/images/projects/pmai-diagram.svg",
+      alt: "Diagram: Jira and Tempo data flows into the platform, which produces reports, a REST API and AI features",
+    },
+  },
+  {
+    slug: "orbit",
+    title: "Orbit",
+    status: "in-progress",
+    featured: false,
+    role: "Solo, built with AI-engineering practices",
+    summary:
+      "A self-hosted, single-owner social-media reader. It pulls only new posts from Instagram, TikTok, Facebook and X within a daily time budget, with dedup and a saved-posts library. Built spec-first, with AI-context and invariants docs and boundary tests; every flow works without AI.",
+    tech: ["Python", "FastAPI", "SQLite", "React 19", "TypeScript", "Tailwind 4", "shadcn", "Docker Compose"],
+    image: { src: "/images/projects/orbit.svg", alt: "Abstract orbit of four sources around a central reader" },
+  },
+  {
+    slug: "ai-code-review",
+    title: "AI Code Review prototype",
+    status: "archived",
+    featured: false,
+    summary: "GitHub webhooks and serverless functions that ask an LLM to review pull requests and post comments.",
+    tech: ["Firebase Functions", "GitHub webhooks", "LLM"],
+  },
+  {
+    slug: "ecommerce-mcp-demos",
+    title: "E-commerce MCP demo servers",
+    status: "archived",
+    featured: false,
+    summary: "Five MCP servers that show AI agents shopping and transacting in commerce scenarios.",
+    tech: ["MCP", "AI agents"],
+  },
+  {
+    slug: "golden-invoices",
+    title: "Golden Invoices",
+    status: "live",
+    featured: false,
+    period: "2024",
+    role: "Front-end developer at CodeNative",
+    summary: "A client's Arabic electronic invoice-printing system. I built its front end.",
+    liveUrl: "https://goldenlion-iq.com/invoice/frontend",
+  },
+  {
+    slug: "crwn-clothing",
+    title: "Crwn Clothing",
+    status: "archived",
+    featured: false,
+    summary: "A full e-commerce clothing store: browse items, fill a cart and pay through an integrated checkout.",
+    tech: ["React", "Redux", "GraphQL", "TypeScript", "Firebase", "Stripe"],
+    repoUrl: "https://github.com/AbdelwahabTop/crwn-clothing-v2",
+    image: { src: "/images/projects/crwn-clothing.webp", alt: "Crwn Clothing storefront" },
+  },
+  {
+    slug: "cms",
+    title: "Content Management System",
+    status: "archived",
+    featured: false,
+    summary: "A CMS built in PHP with the MVC and OOP design patterns.",
+    tech: ["PHP", "MySQL", "MVC", "OOP", "PDO"],
+    repoUrl: "https://github.com/AbdelwahabTop/cms-php-mvc",
+    image: { src: "/images/projects/cms.webp", alt: "Content Management System admin screen" },
+  },
+  {
+    slug: "kemet-travel",
+    title: "Kemet Travel",
+    status: "archived",
+    featured: false,
+    tech: ["Client-style website"],
+    repoUrl: "https://github.com/AbdelwahabTop/Kemettraveluae.git",
+    image: { src: "/images/projects/kemet-travel.webp", alt: "Kemet Travel website" },
+  },
+];

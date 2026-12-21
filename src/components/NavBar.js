@@ -3,15 +3,47 @@ import { useRouter } from "next/router";
 import React, { useState } from "react";
 import {
   TwitterIcon,
-  DribbbleIcon,
   GithubIcon,
   LinkedInIcon,
-  PinterestIcon,
   Instagram,
   Youtub,
   SunIcon,
   MoonIcon,
 } from "./icons";
+import { profile } from "@/data/profile";
+
+const iconByKey = {
+  twitter: TwitterIcon,
+  github: GithubIcon,
+  linkedin: LinkedInIcon,
+  instagram: Instagram,
+  youtube: Youtub,
+};
+
+// Mobile menu only: icons drawn in currentColor need a backing circle on the inverted menu.
+const mobileIconBackground = {
+  github: "bg-light rounded-full dark:bg-dark",
+  instagram: "dark:bg-dark rounded-full",
+};
+
+const SocialLinks = ({ linkClassName, mobile = false }) =>
+  profile.links.map(({ label, href, icon }) => {
+    const Icon = iconByKey[icon];
+    return (
+      <motion.a
+        key={label}
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        whileHover={{ y: -2 }}
+        whileTap={{ scale: 0.9 }}
+        aria-label={label}
+        className={`${linkClassName} ${mobile ? mobileIconBackground[icon] ?? "" : ""}`}
+      >
+        <Icon />
+      </motion.a>
+    );
+  });
 import Logo from "./Logo";
 import { motion } from "framer-motion";
 import useThemeSwitcher from "./hooks/useThemeSwitcher";
@@ -80,6 +112,8 @@ const NavBar = () => {
       <button
         className="flex-col justify-center items-center hidden lg:flex"
         onClick={handleClick}
+        aria-label="Toggle menu"
+        aria-expanded={isOpen}
       >
         <span
           className={`bg-dark dark:bg-light block transition-all duration-300 ease-out h-0.5 w-6 rounded-sm ${
@@ -107,53 +141,10 @@ const NavBar = () => {
         </nav>
 
         <nav className="flex items-center justify-center flex-wrap">
-          <motion.a
-            href="https://twitter.com/abdelwa7a_amgad"
-            target={"_blank"}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            className="w-6 mr-3"
-          >
-            <TwitterIcon />
-          </motion.a>
-          <motion.a
-            href="https://github.com/AbdelwahabTop"
-            target={"_blank"}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            className="w-6 mx-3"
-          >
-            <GithubIcon />
-          </motion.a>
-          <motion.a
-            href="https://www.linkedin.com/in/abdelwahab-amgad/"
-            target={"_blank"}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            className="w-6 mx-3"
-          >
-            <LinkedInIcon />
-          </motion.a>
-          <motion.a
-            href="https://www.instagram.com/abdoabdel918/"
-            target={"_blank"}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            className="w-6 mx-3"
-          >
-            <Instagram />
-          </motion.a>
-          <motion.a
-            href="https://www.youtube.com/@muscularsaitama3473"
-            target={"_blank"}
-            whileHover={{ y: -2 }}
-            whileTap={{ scale: 0.9 }}
-            className="w-6 mx-3"
-          >
-            <Youtub />
-          </motion.a>
+          <SocialLinks linkClassName="w-6 mx-3 first:ml-0" />
 
           <button
+            aria-label="Toggle dark mode"
             onClick={() => setMode(mode === "light" ? "dark" : "light")}
             className={`ease ml-3 flex items-center justify-center rounded-full p-1 
           ${mode === "light" ? "bg-dark text-light" : "bg-light text-dark"}
@@ -198,53 +189,10 @@ const NavBar = () => {
           </nav>
 
           <nav className="flex items-center justify-center flex-wrap mt-2">
-            <motion.a
-              href="https://twitter.com/abdelwa7a_amgad"
-              target={"_blank"}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-6 m-1 mr-3 sm:mx-1"
-            >
-              <TwitterIcon />
-            </motion.a>
-            <motion.a
-              href="https://github.com/AbdelwahabTop"
-              target={"_blank"}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-6 m-1 mx-3 bg-light rounded-full dark:bg-dark sm:mx-1"
-            >
-              <GithubIcon />
-            </motion.a>
-            <motion.a
-              href="https://www.linkedin.com/in/abdelwahab-amgad/"
-              target={"_blank"}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-6 m-1 mx-3 sm:mx-1"
-            >
-              <LinkedInIcon />
-            </motion.a>
-            <motion.a
-              href="https://www.instagram.com/abdoabdel918/"
-              target={"_blank"}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-6 m-1 mx-3 dark:bg-dark rounded-full sm:mx-1"
-            >
-              <Instagram />
-            </motion.a>
-            <motion.a
-              href="https://www.youtube.com/@muscularsaitama3473"
-              target={"_blank"}
-              whileHover={{ y: -2 }}
-              whileTap={{ scale: 0.9 }}
-              className="w-6 m-1 ml-3 sm:mx-1"
-            >
-              <Youtub />
-            </motion.a>
+            <SocialLinks linkClassName="w-6 m-1 mx-3 sm:mx-1" mobile />
 
             <button
+              aria-label="Toggle dark mode"
               onClick={() => setMode(mode === "light" ? "dark" : "light")}
               className={`ml-3 m-1 sm:mx-1 flex items-center justify-center rounded-full p-1 
               ${mode === "light" ? "bg-dark text-light" : "bg-light text-dark"}

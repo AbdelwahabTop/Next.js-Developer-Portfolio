@@ -33,3 +33,7 @@ yarn-error.log*
 
 # Local Netlify folder
 .netlify
+
+# env and tool output
+.env*
+.playwright-mcp/

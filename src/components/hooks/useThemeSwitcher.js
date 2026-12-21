@@ -1,54 +1,36 @@
-import React, { useEffect, useState } from "react";
+import { useCallback, useEffect, useState } from "react";
 
+const preferDarkQuery = "(prefers-color-scheme: dark)";
+
+const applyMode = (mode) =>
+  document.documentElement.classList.toggle("dark", mode === "dark");
+
+// Follows the stored choice, else the system setting. Only an explicit toggle is stored.
 const useThemeSwitcher = () => {
-  const preferDarkQuery = "(prefer-color-scheme: dark)";
   const [mode, setMode] = useState("");
 
   useEffect(() => {
     const mediaQuery = window.matchMedia(preferDarkQuery);
-    const userPref = window.localStorage.getItem("theme");
 
-    const handleChange = () => {
-      if (userPref) {
-        let check = userPref === "dark" ? "dark" : "light";
-        setMode(check);
-        if (check === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      } else {
-        let check = mediaQuery.matches ? "dark" : "light";
-        setMode(check);
-        window.localStorage.setItem("theme", check);
-        if (check === "dark") {
-          document.documentElement.classList.add("dark");
-        } else {
-          document.documentElement.classList.remove("dark");
-        }
-      }
+    const sync = () => {
+      const stored = window.localStorage.getItem("theme");
+      const next = stored ?? (mediaQuery.matches ? "dark" : "light");
+      setMode(next);
+      applyMode(next);
     };
 
-    handleChange();
-
-    mediaQuery.addEventListener("change", handleChange);
-
-    return () => mediaQuery.removeEventListener("change", handleChange);
+    sync();
+    mediaQuery.addEventListener("change", sync);
+    return () => mediaQuery.removeEventListener("change", sync);
   }, []);
 
-  useEffect(() => {
-    if (mode === "dark") {
-      window.localStorage.setItem("theme", "dark");
-      document.documentElement.classList.add("dark");
-    }
+  const toggle = useCallback((next) => {
+    window.localStorage.setItem("theme", next);
+    setMode(next);
+    applyMode(next);
+  }, []);
 
-    if (mode === "light") {
-      window.localStorage.setItem("theme", "light");
-      document.documentElement.classList.remove("dark");
-    }
-  }, [mode]);
-
-  return [mode, setMode];
+  return [mode, toggle];
 };
 
 export default useThemeSwitcher;

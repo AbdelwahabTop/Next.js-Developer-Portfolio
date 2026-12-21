@@ -1,8 +1,9 @@
 import React, { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import LiIcon from "./LiIcon";
+import { education } from "@/data/education";
 
-const Details = ({ type, time, place, info }) => {
+const Details = ({ entry: { title, period, school, summary } }) => {
   const ref = useRef(null);
   return (
     <li
@@ -16,12 +17,12 @@ const Details = ({ type, time, place, info }) => {
         transition={{ duration: 0.5, type: "spring" }}
       >
         <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
-          {type}
+          {title}
         </h3>
         <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
-          {time} | {place}
+          {period} | {school}
         </span>
-        <p className="font-medium w-full md:text-sm">{info}</p>
+        <p className="font-medium w-full md:text-sm">{summary}</p>
       </motion.div>
     </li>
   );
@@ -47,31 +48,9 @@ const Education = () => {
         />
 
         <ul className="w-full flex flex-col items-start justify-between ml-4 xs:ml-2">
-          <Details
-            type="Bachelor of Civil Engineering"
-            time="2018-2023"
-            place="Zagazig University"
-            info=" The Department of Civil Engineering at Zagazig University provides students with a strong foundation 
-            in the principles and practices of civil engineering.
-            The curriculum is designed to prepare students for professional practice in the field of civil engineering,
-            with an emphasis on problem-solving, critical thinking, and effective communication.
-                
-
-            The Civil Engineering program at Zagazig University covers a broad range of topics, including 
-            Basic programming to automate tasks, analyze data, optimize processes. Project management, structural engineering,
-            geotechnical engineering, transportation engineering and water resources engineering. 
-            "
-            size="!text-xl"
-          />
-
-          <Details
-            type="Online Coursework"
-            time="2022-2023"
-            place="Coursera, EdX And Udemy"
-            info=" Completed coursework such as CS50, Advanced JavaScript, Complete React Developer and more.
-            "
-            size="!text-xl"
-          />
+          {education.map((entry) => (
+            <Details key={entry.title} entry={entry} />
+          ))}
         </ul>
       </div>
     </div>

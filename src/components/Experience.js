@@ -1,16 +1,11 @@
 import React, { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
 import LiIcon from "./LiIcon";
+import { experience } from "@/data/experience";
+import { formatPeriod } from "@/lib/format";
 
-const Details = ({
-  position,
-  company,
-  companyLink,
-  time,
-  address,
-  work,
-  size = "",
-}) => {
+const Details = ({ entry }) => {
+  const { title, previousTitle, company, companyUrl, start, end, location, summary, highlights } = entry;
   const ref = useRef(null);
   return (
     <li
@@ -24,19 +19,38 @@ const Details = ({
         transition={{ duration: 0.5, type: "spring" }}
       >
         <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
-          {position}&nbsp;
-          <a
-            href={companyLink}
-            target="_blank"
-            className={`text-primary dark:text-primaryDark capitalize ${size}`}
-          >
-            @{company}
-          </a>
+          {title}&nbsp;
+          {companyUrl ? (
+            <a
+              href={companyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-primary dark:text-primaryDark !text-xl"
+            >
+              @{company}
+            </a>
+          ) : (
+            <span className="text-primary dark:text-primaryDark !text-xl">
+              @{company}
+            </span>
+          )}
         </h3>
         <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
-          {time} | {address}
+          {formatPeriod(start, end)}{location ? ` | ${location}` : ""}
         </span>
-        <p className="font-medium w-full md:text-sm">{work}</p>
+        {previousTitle && (
+          <span className="block font-medium text-dark/75 dark:text-light/75 xs:text-sm">
+            Joined as {previousTitle}
+          </span>
+        )}
+        <p className="font-medium w-full md:text-sm">{summary}</p>
+        {highlights?.length > 0 && (
+          <ul className="mt-2 list-disc pl-5 font-medium md:text-sm">
+            {highlights.map((h) => (
+              <li key={h}>{h}</li>
+            ))}
+          </ul>
+        )}
       </motion.div>
     </li>
   );
@@ -62,33 +76,11 @@ const Experience = () => {
         />
 
         <ul className="w-full flex flex-col items-start justify-between ml-4 xs:ml-2">
-          <Details
-            position="Software Engineer Intern"
-            company="Kalbonyan Almarsos"
-            time="4/2022-10/2022"
-            address="Cairo, Egypt"
-            companyLink="https://www.linkedin.com/company/%D9%83%D8%A7%D9%84%D8%A8%D9%86%D9%8A%D8%A7%D9%86-%D8%A7%D9%84%D9%85%D8%B1%D8%B5%D9%88%D8%B5/"
-            work="I have learned the basics of software engineering and  full stack development
-                  In a team, and under the supervision of a group of mentors.
-                  Throughout the course, I have gained a deep understanding of the fundamentals of software engineering
-                  , as well as the tools and technologies required for full stack development.
-                  I have also had the opportunity to work collaboratively with your team
-                  , learn from experienced instructors and mentors, and apply my newfound knowledge to real-world projects. 
-                "
-            size="!text-xl"
-          />
-
-          {/* <Details
-            position="Front End Developer"
-            company="Upwork"
-            time="10/2022-4/2023"
-            address=""
-            companyLink="https://www.upwork.com/"
-            work="During this time, I have likely gained valuable experience in managing client relationships
-                  , delivering high-quality work, and meeting project deadlines. 
-                  , and expanding my skills and knowledge. 
-                "
-          /> */}
+          {experience
+            .filter((entry) => !entry.hidden)
+            .map((entry) => (
+              <Details key={`${entry.company}-${entry.start}`} entry={entry} />
+            ))}
         </ul>
       </div>
     </div>
