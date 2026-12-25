@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
+import AnimatedText from "./AnimatedText";
 import LiIcon from "./LiIcon";
 import { experience } from "@/data/experience";
 import { formatPeriod } from "@/lib/format";
@@ -18,7 +19,7 @@ const Details = ({ entry }) => {
         whileInView={{ y: 0 }}
         transition={{ duration: 0.5, type: "spring" }}
       >
-        <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
+        <h2 className="font-bold text-2xl sm:text-xl xs:text-lg">
           {title}&nbsp;
           {companyUrl ? (
             <a
@@ -34,8 +35,8 @@ const Details = ({ entry }) => {
               @{company}
             </span>
           )}
-        </h3>
-        <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
+        </h2>
+        <span className="font-medium text-dark/75 dark:text-light/75 xs:text-sm">
           {formatPeriod(start, end)}{location ? ` | ${location}` : ""}
         </span>
         {previousTitle && (
@@ -64,10 +65,8 @@ const Experience = () => {
   });
 
   return (
-    <div className="my-64">
-      <h2 className="font-bold text-8xl mb-32 w-full text-center md:text-6xl xs:text-4xl md:mb-16">
-        Experience
-      </h2>
+    <div className="mb-64 md:mb-32">
+      <AnimatedText text="Experience" className="mb-16 lg:!text-7xl sm:mb-8 sm:!text-5xl xs:!text-4xl !leading-tight" />
 
       <div ref={ref} className="w-[75%] mx-auto relative lg:w-[90%] md:w-full">
         <motion.div

@@ -1,5 +1,6 @@
 import React, { useRef } from "react";
 import { motion, useScroll } from "framer-motion";
+import AnimatedText from "./AnimatedText";
 import LiIcon from "./LiIcon";
 import { certifications } from "@/data/certifications";
 
@@ -16,7 +17,7 @@ const Details = ({ entry: { name, issuer, year, verifyUrl, description } }) => {
         whileInView={{ y: 0 }}
         transition={{ duration: 0.5, type: "spring" }}
       >
-        <h3 className="font-bold text-2xl sm:text-xl xs:text-lg text-primary dark:text-primaryDark">
+        <h2 className="font-bold text-2xl sm:text-xl xs:text-lg text-primary dark:text-primaryDark">
           {verifyUrl ? (
             <a
               href={verifyUrl}
@@ -29,7 +30,7 @@ const Details = ({ entry: { name, issuer, year, verifyUrl, description } }) => {
           ) : (
             name
           )}
-        </h3>
+        </h2>
         {(issuer || year) && (
           <span className="font-medium text-dark/75 dark:text-light/75 xs:text-sm">
             {[issuer, year].filter(Boolean).join(" | ")}
@@ -51,10 +52,8 @@ const Certification = () => {
   });
 
   return (
-    <div className="my-64">
-      <h2 className="font-bold text-8xl mb-32 w-full text-center md:text-6xl xs:text-4xl md:mb-16">
-        Certification
-      </h2>
+    <div className="mb-64 md:mb-32">
+      <AnimatedText text="Certifications" className="mb-16 lg:!text-7xl sm:mb-8 sm:!text-5xl xs:!text-4xl !leading-tight" />
 
       <div ref={ref} className="w-[75%] mx-auto relative lg:w-[90%] md:w-full">
         <motion.div

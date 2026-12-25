@@ -4,11 +4,11 @@
 
 @layer base {
   :focus-visible {
-    outline: 2px solid #B63E96;
+    outline: 2px solid #8F5709;
     outline-offset: 3px;
   }
   .dark :focus-visible {
-    outline-color: #58E6D9;
+    outline-color: #E9A54F;
   }
   .skip-link {
     position: absolute;
@@ -17,13 +17,71 @@
     z-index: 100;
     padding: 0.5rem 1rem;
     border-radius: 0.5rem;
-    background: #1b1b1b;
-    color: #f5f5f5;
+    background: #14232B;
+    color: #F2F5F5;
   }
   .skip-link:focus {
     top: 1rem;
   }
+  h1,
+  h2,
+  h3 {
+    font-stretch: 112%;
+  }
   p {
     max-width: 70ch;
+  }
+}
+
+/*
+ * Home portrait. The bar starts at the left edge of the mark and ends in its logo position; 79.39% is where that
+ * position begins and 385.3% is the same distance in bar widths, so the photo's edge always sits at the bar.
+ */
+.portrait-face {
+  transform: translate(calc(var(--mx, 0) * -1.6px), calc(var(--my, 0) * -1.2px));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+.portrait-depth {
+  transform: translate(calc(var(--mx, 0) * 7px), calc(var(--my, 0) * 5px));
+  transition: transform 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .portrait-outline {
+    stroke-dasharray: 1;
+    animation: portrait-draw 0.5s ease-out both;
+  }
+  .portrait-bar {
+    animation:
+      portrait-grow 0.35s 0.1s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+      portrait-travel 1s 0.45s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+  .portrait-photo {
+    animation: portrait-reveal 1s 0.45s cubic-bezier(0.7, 0, 0.2, 1) both;
+  }
+}
+@keyframes portrait-draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+@keyframes portrait-grow {
+  from {
+    clip-path: inset(100% 0 0 0);
+  }
+  to {
+    clip-path: inset(0);
+  }
+}
+@keyframes portrait-travel {
+  from {
+    transform: translateX(-385.3%);
+  }
+}
+@keyframes portrait-reveal {
+  from {
+    clip-path: inset(0 100% 0 0);
+  }
+  to {
+    clip-path: inset(0 20.61% 0 0);
   }
 }

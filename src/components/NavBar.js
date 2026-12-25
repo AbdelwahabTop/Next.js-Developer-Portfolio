@@ -12,6 +12,13 @@ import {
 } from "./icons";
 import { profile } from "@/data/profile";
 
+const pages = [
+  { href: "/", title: "Home" },
+  { href: "/experience", title: "Experience" },
+  { href: "/projects", title: "Projects" },
+  { href: "/education", title: "Education" },
+];
+
 const iconByKey = {
   twitter: TwitterIcon,
   github: GithubIcon,
@@ -52,7 +59,7 @@ const CustomLink = ({ href, title, className = "" }) => {
   const router = useRouter();
 
   return (
-    <Link href={href} className={`${className} relative group`}>
+    <Link href={href} scroll={false} className={`${className} relative group`}>
       {title}
 
       <span
@@ -72,7 +79,7 @@ const CustomMobileLink = ({ href, title, className = "", toggle }) => {
 
   const handleClick = () => {
     toggle();
-    router.push(href);
+    router.push(href, undefined, { scroll: false });
   };
 
   return (
@@ -135,9 +142,9 @@ const NavBar = () => {
       {/* navbar */}
       <div className="w-full flex justify-between items-center lg:hidden">
         <nav>
-          <CustomLink href="/" title="Home" className="mr-8" />
-          <CustomLink href="/about" title="About" className="mx-8" />
-          <CustomLink href="/projects" title="Projects" className="mx-8" />
+          {pages.map((page) => (
+            <CustomLink key={page.href} {...page} className="mr-10 xl:mr-7" />
+          ))}
         </nav>
 
         <nav className="flex items-center justify-center flex-wrap">
@@ -168,24 +175,9 @@ const NavBar = () => {
           "
         >
           <nav className="flex items-center flex-col justify-center mb-5">
-            <CustomMobileLink
-              href="/"
-              title="Home"
-              className=""
-              toggle={handleClick}
-            />
-            <CustomMobileLink
-              href="/about"
-              title="About"
-              className=""
-              toggle={handleClick}
-            />
-            <CustomMobileLink
-              href="/projects"
-              title="Projects"
-              className=""
-              toggle={handleClick}
-            />
+            {pages.map((page) => (
+              <CustomMobileLink key={page.href} {...page} toggle={handleClick} />
+            ))}
           </nav>
 
           <nav className="flex items-center justify-center flex-wrap mt-2">
@@ -208,7 +200,7 @@ const NavBar = () => {
         </motion.div>
       ) : null}
 
-      <div className="absolute left-[50%] top-2 translate-x-[-50%]">
+      <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2">
         <Logo />
       </div>
     </header>

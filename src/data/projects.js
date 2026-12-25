@@ -98,7 +98,7 @@ export const projects = [
     title: "Kemet Travel",
     status: "archived",
     featured: false,
-    tech: ["Client-style website"],
+    summary: "An Arabic-language business website.",
     repoUrl: "https://github.com/AbdelwahabTop/Kemettraveluae.git",
     image: { src: "/images/projects/kemet-travel.webp", alt: "Kemet Travel website" },
   },

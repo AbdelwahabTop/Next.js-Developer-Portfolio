@@ -16,10 +16,10 @@ const Details = ({ entry: { title, period, school, summary } }) => {
         whileInView={{ y: 0 }}
         transition={{ duration: 0.5, type: "spring" }}
       >
-        <h3 className="capitalize font-bold text-2xl sm:text-xl xs:text-lg">
+        <h3 className="font-bold text-2xl sm:text-xl xs:text-lg">
           {title}
         </h3>
-        <span className="capitalize font-medium text-dark/75 dark:text-light/75 xs:text-sm">
+        <span className="font-medium text-dark/75 dark:text-light/75 xs:text-sm">
           {period} | {school}
         </span>
         <p className="font-medium w-full md:text-sm">{summary}</p>
@@ -37,7 +37,7 @@ const Education = () => {
 
   return (
     <div className="my-64">
-      <h2 className="font-bold text-8xl mb-32 w-full text-center md:text-6xl xs:text-4xl md:mb-16">
+      <h2 className="font-bold text-8xl mb-32 w-full text-center xl:text-7xl lg:text-6xl md:text-5xl sm:text-4xl xs:text-[1.75rem] md:mb-16">
         Education
       </h2>
 

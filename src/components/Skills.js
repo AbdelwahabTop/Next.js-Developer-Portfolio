@@ -5,7 +5,7 @@ import { skillGroups } from "@/data/skills";
 const Skills = () => {
   return (
     <>
-      <h2 className="font-bold text-8xl mt-64 w-full text-center md:text-6xl md:mt-32">
+      <h2 className="font-bold text-8xl mt-64 w-full text-center xl:text-7xl lg:text-6xl md:text-5xl sm:text-4xl xs:text-[1.75rem] md:mt-32">
         Skills
       </h2>
       <div

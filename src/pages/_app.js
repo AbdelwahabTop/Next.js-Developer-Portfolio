@@ -1,14 +1,16 @@
 import Footer from "@/components/Footer";
 import NavBar from "@/components/NavBar";
+import PageTransition from "@/components/PageTransition";
 import "@/styles/globals.css";
-import { AnimatePresence, MotionConfig } from "framer-motion";
-import { Montserrat } from "next/font/google";
+import { MotionConfig } from "framer-motion";
+import { Archivo } from "next/font/google";
 import Head from "next/head";
 import { useRouter } from "next/router";
 
-const montserrat = Montserrat({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-mont",
+  axes: ["wdth"],
+  variable: "--font-archivo",
 });
 
 export default function App({ Component, pageProps }) {
@@ -17,17 +19,16 @@ export default function App({ Component, pageProps }) {
     <>
       <Head>
         <meta name="viewport" content="width=device-width, initial-scale=1" />
-        <link rel="icon" href="/favicon.ico" />
       </Head>
       <div
-        className={`${montserrat.variable} font-mont bg-light dark:bg-dark w-full min-h-screen`}
+        className={`${archivo.variable} font-sans bg-light text-dark dark:bg-dark dark:text-light w-full min-h-screen`}
       >
         <a href="#main" className="skip-link">Skip to content</a>
         <MotionConfig reducedMotion="user">
           <NavBar />
-          <AnimatePresence mode="wait">
-            <Component key={router.asPath} {...pageProps} />
-          </AnimatePresence>
+          <PageTransition pageKey={router.pathname}>
+            <Component {...pageProps} />
+          </PageTransition>
           <Footer />
         </MotionConfig>
       </div>

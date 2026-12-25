@@ -3,14 +3,12 @@ import AnimatedText from "@/components/AnimatedText";
 import Layout from "@/components/Layout";
 import PageHead from "@/components/PageHead";
 import { FeaturedProject, ProjectCard } from "@/components/ProjectCard";
-import TransitionEffect from "@/components/TransitionEffect";
 import { projects } from "@/data/projects";
 
 const Projects = () => {
   return (
     <>
       <PageHead page="projects" />
-      <TransitionEffect />
       <main id="main" className="w-full mb-16 flex flex-col items-center justify-center dark:text-light">
         <Layout className="pt-16">
           <AnimatedText

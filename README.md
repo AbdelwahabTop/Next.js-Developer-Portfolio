@@ -13,7 +13,7 @@ npm run build              # writes the static site to out/
 
 All content lives in `src/data/*` (profile, experience, education, certifications, skills, projects, recommendations). Components only render it.
 
-To add a résumé, put the file in `public/` and set `profile.resumeUrl` in `src/data/profile.js` (for example `"/resume.pdf"`). While it is `null`, the home page shows a LinkedIn button instead.
+The CV link is `profile.cvUrl` in `src/data/profile.js`: a public URL, or a file in `public/` (for example `"/cv.pdf"`). While it is `null`, no CV link is shown.
 
 ## Deploy
 

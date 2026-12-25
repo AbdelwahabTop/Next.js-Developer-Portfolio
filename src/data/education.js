@@ -8,7 +8,7 @@ export const education = [
   },
   {
     title: "Online Coursework",
-    school: "Coursera, EdX And Udemy",
+    school: "Coursera, edX and Udemy",
     period: "2022-2023",
     summary:
       "Completed coursework such as CS50, Advanced JavaScript, Complete React Developer and more.",

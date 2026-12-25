@@ -2,30 +2,20 @@
 // icon keys map to components in src/components/icons.js via NavBar.
 export const profile = {
   name: "Abdelwahab Amged",
-  headline: "AI & Full-Stack Engineer Building Tools That Help Teams Deliver.",
+  role: "AI & full-stack engineer",
+  headline: "I build the software teams use to deliver projects.",
   intro:
-    "I build AI-powered delivery and project-management tools: Jira and Tempo integrations, KPI reporting, approval workflows and LLM features. Adobe Certified Commerce Developer, growing toward technical project and product management.",
-  bio: {
-    paragraphs: [
-      "I'm a full-stack AI developer. For 3 years, I've been the main developer, and later the sole developer, of an AI-powered project management platform. I took it from proof of concept to a production system used by project managers, finance, data engineering, and leadership.",
-    ],
-    servicesTitle: "What I can help you with:",
-    services: [
-      { title: "Custom web platforms", text: "dashboards, workflows, approvals and user access, from first idea to production" },
-      { title: "AI features", text: "assistants that review work, catch problems early and turn data into clear answers, and MCP servers that connect your tools" },
-      { title: "Automation and integrations", text: "connecting the tools you already use, with automatic reports and alerts" },
-      { title: "Reliability", text: "faster apps, cleaner data models, security hardening, tests and CI/CD" },
-    ],
-    tech: "React, TypeScript, Node.js, Python, SQL, Prisma, Docker, AWS, GitHub Actions, OpenAI, Anthropic, MCP",
-  },
+    "At scandiweb I spent 2.5 years as the main, and later sole, developer of an AI project-management platform. I took it from proof of concept to a production system used by project managers, finance, data engineering and leadership.",
+  availability: "Open to new roles",
   location: "Cairo, Egypt · Remote",
   email: "abdelwahab.elrayes@gmail.com",
   links: [
     { label: "GitHub", href: "https://github.com/AbdelwahabTop", icon: "github" },
     { label: "LinkedIn", href: "https://www.linkedin.com/in/abdelwahab-amgad/", icon: "linkedin" },
   ],
-  resumeUrl: null,
-  // Achievements on the About page. estimate: true marks figures estimated from the work record, not measured.
+  // Opens in a new tab. A file in public/ ("/cv.pdf") works too; null hides the links.
+  cvUrl: "https://drive.google.com/file/d/1g8x1xRQ83uE68Hd6au0myzj5b-bsNI44/view?usp=sharing",
+  // Achievements on the Experience page. estimate: true marks figures estimated from the work record, not measured.
   achievements: [
     {
       value: 3,
@@ -61,18 +51,24 @@ export const profile = {
   ],
   meta: {
     home: {
-      title: "Abdelwahab Portfolio",
-      description: "Portfolio of Abdelwahab Amged, a web developer.",
+      title: "Abdelwahab Amged | AI & Full-Stack Engineer",
+      description:
+        "AI and full-stack engineer who builds project-delivery platforms, integrations and LLM features. Adobe Certified Commerce Developer, working remotely from Cairo.",
       ogImage: "/og-home.png",
     },
-    about: {
-      title: "Abdelwahab | About Page",
-      description: "About Abdelwahab Amged: biography, skills, experience and education.",
-      ogImage: "/og-about.png",
+    experience: {
+      title: "Experience | Abdelwahab Amged",
+      description: "Work experience and technical skills of Abdelwahab Amged, AI and full-stack engineer.",
+      ogImage: "/og-experience.png",
+    },
+    education: {
+      title: "Certifications and education | Abdelwahab Amged",
+      description: "Adobe Commerce and AWS certifications, civil engineering degree and software coursework.",
+      ogImage: "/og-education.png",
     },
     projects: {
-      title: "Abdelwahab | Projects Page",
-      description: "Projects built by Abdelwahab Amged.",
+      title: "Projects | Abdelwahab Amged",
+      description: "AI tools, internal platforms, client work and earlier projects by Abdelwahab Amged.",
       ogImage: "/og-projects.png",
     },
   },

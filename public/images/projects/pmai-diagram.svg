@@ -1,14 +1,14 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 800" role="img" aria-label="Data flow: Jira and Tempo feed an AI project-intelligence platform that produces reports, an API and AI features">
-  <rect width="1200" height="800" fill="#1b1b1b"/>
-  <g font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="600" text-anchor="middle" fill="#f5f5f5">
-    <g stroke="#58E6D9" stroke-width="3" fill="#262626">
+  <rect width="1200" height="800" fill="#14232B"/>
+  <g font-family="Montserrat, Arial, sans-serif" font-size="34" font-weight="600" text-anchor="middle" fill="#EDF2F3">
+    <g stroke="#E9A54F" stroke-width="3" fill="#1F323C">
       <rect x="60" y="250" width="260" height="120" rx="20"/>
       <rect x="60" y="430" width="260" height="120" rx="20"/>
       <rect x="880" y="130" width="260" height="120" rx="20"/>
       <rect x="880" y="340" width="260" height="120" rx="20"/>
       <rect x="880" y="550" width="260" height="120" rx="20"/>
     </g>
-    <rect x="450" y="290" width="300" height="220" rx="28" fill="#B63E96"/>
+    <rect x="450" y="290" width="300" height="220" rx="28" fill="#8F5709"/>
     <text x="190" y="322" stroke="none">Jira</text>
     <text x="190" y="502" stroke="none">Tempo</text>
     <text x="600" y="385" font-size="48" font-weight="700">Project</text>
@@ -16,7 +16,7 @@
     <text x="1010" y="202">Reports</text>
     <text x="1010" y="412">REST API</text>
     <text x="1010" y="622">AI features</text>
-    <g stroke="#58E6D9" stroke-width="4" fill="none" stroke-linecap="round">
+    <g stroke="#E9A54F" stroke-width="4" fill="none" stroke-linecap="round">
       <path d="M320 310 H385 V380 H450"/>
       <path d="M320 490 H385 V420 H450"/>
       <path d="M750 360 H815 V190 H880"/>

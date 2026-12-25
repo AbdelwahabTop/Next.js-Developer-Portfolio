@@ -27,7 +27,7 @@ const AnimatedNumber = ({ value }) => {
 
 const Achievements = () => (
   <div className="my-64">
-    <h2 className="font-bold text-8xl mb-32 w-full text-center md:text-6xl xs:text-4xl md:mb-16">
+    <h2 className="font-bold text-8xl mb-32 w-full text-center xl:text-7xl lg:text-6xl md:text-5xl sm:text-4xl xs:text-[1.75rem] md:mb-16">
       Achievements
     </h2>
     <ul className="grid grid-cols-2 gap-12 lg:grid-cols-1 md:gap-8">
